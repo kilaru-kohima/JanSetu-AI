@@ -14,7 +14,7 @@ public class GeminiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
-    @Value("${gemini.model:gemini-3.1-flash-lite}")
+    @Value("${gemini.model:gemini-4-hydrogen}")
     private String model;
 
     private final SchemeService schemeService;
@@ -27,8 +27,7 @@ public class GeminiService {
 
     public String askGemini(String question, String language) {
 
-        String responseLanguage =
-                "te".equalsIgnoreCase(language)
+        String responseLanguage = "te".equalsIgnoreCase(language)
                 ? "Telugu" : "English";
 
         StringBuilder schemes = new StringBuilder();
@@ -64,72 +63,70 @@ public class GeminiService {
                 """.formatted(responseLanguage, schemes, question);
 
         Map<String, Object> request = Map.of(
-                "model", model,
-                "input", prompt,
-                "store", false
+                "contents", List.of(
+                        Map.of("parts", List.of(
+                                Map.of("text", prompt)
+                        ))
+                )
         );
-
-        Map<?, ?> response;
 
         try {
 
             System.out.println("Gemini request started");
             System.out.println("Gemini model: " + model);
 
-            response = restClient.post()
-                    .uri("https://generativelanguage.googleapis.com/v1beta/interactions")
-                    .header("x-goog-api-key", apiKey)
-                    .header("Api-Revision", "2026-05-20")
+            Map<?, ?> response = restClient.post()
+                    .uri("https://generativelanguage.googleapis.com/v1beta/models/"
+                            + model + ":generateContent")
+                    .header("x-goog-api-key", apiKey.trim())
                     .header("Content-Type", "application/json")
                     .body(request)
                     .retrieve()
                     .body(Map.class);
 
-            System.out.println("Gemini API request successful");
+            StringBuilder answer = new StringBuilder();
+
+            if (response != null &&
+                    response.get("candidates") instanceof List<?> candidates) {
+
+                for (Object item : candidates) {
+
+                    if (item instanceof Map<?, ?> candidate &&
+                            candidate.get("content") instanceof Map<?, ?> content &&
+                            content.get("parts") instanceof List<?> parts) {
+
+                        for (Object part : parts) {
+
+                            if (part instanceof Map<?, ?> textPart &&
+                                    textPart.get("text") instanceof String text &&
+                                    !Boolean.TRUE.equals(textPart.get("thought"))) {
+
+                                answer.append(text);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (answer.isEmpty()) {
+                return "AI response unavailable. Please try again.";
+            }
+
+            System.out.println("Gemini response successful");
+
+            return answer.toString();
 
         } catch (RestClientResponseException e) {
 
-            System.err.println("Gemini HTTP status: " 
-                    + e.getStatusCode());
+            System.err.println("Gemini HTTP status: " + e.getStatusCode());
 
             throw e;
 
         } catch (Exception e) {
 
-            System.err.println("Gemini error type: "
-                    + e.getClass().getSimpleName());
+            System.err.println("Gemini error: " + e.getClass().getSimpleName());
 
             throw e;
         }
-
-        StringBuilder answer = new StringBuilder();
-
-        if (response != null &&
-                response.get("steps") instanceof List<?> steps) {
-
-            for (Object item : steps) {
-
-                if (item instanceof Map<?, ?> step &&
-                    "model_output".equals(step.get("type")) &&
-                    step.get("content") instanceof List<?> parts) {
-
-                    for (Object part : parts) {
-
-                        if (part instanceof Map<?, ?> content &&
-                            "text".equals(content.get("type"))) {
-
-                            answer.append(content.get("text"));
-                        }
-                    }
-                }
-            }
-        }
-
-        if (answer.isEmpty()) {
-            System.err.println("Gemini returned no text output");
-            return "AI response unavailable. Please try again.";
-        }
-
-        return answer.toString();
     }
 }
