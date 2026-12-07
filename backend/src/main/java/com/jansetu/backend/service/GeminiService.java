@@ -116,12 +116,16 @@ public class GeminiService {
 
             return answer.toString();
 
-        } catch (RestClientResponseException e) {
+        } } catch (RestClientResponseException e) {
 
-            System.err.println("Gemini HTTP status: " + e.getStatusCode());
+    System.err.println("Gemini HTTP status: " + e.getStatusCode());
 
-            throw e;
+    System.err.println("Gemini error body: " +
+        e.getResponseBodyAsString().replace(apiKey, "[REDACTED]"));
 
+    throw e;
+
+}
         } catch (Exception e) {
 
             System.err.println("Gemini error: " + e.getClass().getSimpleName());
