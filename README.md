@@ -4,6 +4,11 @@
 ### Connecting Citizens to Government Benefits
 
 JanSetu AI is an AI-powered multilingual full-stack web application designed to help Indian citizens discover government schemes, check potential eligibility, and access information in their preferred language.
+## 🌐 Live Demo
+
+- Frontend: https://jan-setu-ai-snowy.vercel.app
+- Backend: https://jansetu-backend-oregon.onrender.com
+- Schemes API: https://jansetu-backend-oregon.onrender.com/api/schemes
 
 ## 🎯 Problem Statement
 
@@ -28,11 +33,14 @@ JanSetu AI aims to bridge this gap through an accessible and user-friendly digit
 |-----------|------------|
 | Frontend | React.js, Vite, CSS |
 | Backend | Java, Spring Boot |
-| Database | MySQL |
+| | Database | MySQL (Local), TiDB Cloud (Production) | MySQL |
 | Artificial Intelligence | Google Gemini API |
 | Voice Assistance | Web Speech API |
 | API Communication | REST API |
-| Version Control | Git and GitHub |
+| Version Control | Git and GitHub 
+| Database | TiDB Cloud (MySQL-compatible) |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 
 ## 🏗️ System Architecture
 
@@ -70,6 +78,12 @@ mvnw.cmd spring-boot:run
 ```
 
 Backend runs on port 8080.
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+- `FRONTEND_URL`
 
 ### Frontend
 
@@ -99,7 +113,6 @@ API keys and database passwords are managed using environment variables rather t
 - More central and state government schemes
 - Personalized scheme recommendations
 - Application tracking
-- Cloud deployment
 - Mobile application
 
 ## 📸 Project Screenshots
