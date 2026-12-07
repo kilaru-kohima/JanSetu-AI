@@ -1,6 +1,8 @@
-const API_URL = "http://localhost:8080/api/schemes";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
-const CHAT_URL = "http://localhost:8080/api/chat";
+const API_URL = `${BASE_URL}/api/schemes`;
+
+const CHAT_URL = `${BASE_URL}/api/chat`;
 
 export async function getAllSchemes() {
   const response = await fetch(API_URL);

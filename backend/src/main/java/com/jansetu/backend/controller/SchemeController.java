@@ -9,7 +9,7 @@ import com.jansetu.backend.service.SchemeService;
 
 @RestController
 @RequestMapping("/api/schemes")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:5173}")
 public class SchemeController {
 
     private final SchemeService service;

@@ -10,7 +10,7 @@ import com.jansetu.backend.service.GeminiService;
 
 @RestController
 @RequestMapping("/api/chat")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:5173}")
 public class ChatController {
 
     private final GeminiService geminiService;
