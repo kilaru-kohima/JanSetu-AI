@@ -102,6 +102,23 @@ API keys and database passwords are managed using environment variables rather t
 - Cloud deployment
 - Mobile application
 
+## 📸 Project Screenshots
+
+### 🏠 Home Page
+![Home Page](screenshots/homepage.png)
+
+### 📋 Government Schemes
+![Government Schemes](screenshots/schemes.png)
+
+### ✅ Eligibility Checker
+![Eligibility Checker](screenshots/eligibility.png)
+
+### 🤖 AI Chatbot
+![AI Chatbot](screenshots/chatbot.png)
+
+### 🌐 Telugu Language Support
+![Telugu Interface](screenshots/telugu.png)
+
 ## ⚠️ Disclaimer
 
 JanSetu AI is an independent educational and social impact project. It is not an official government platform. Users must verify final eligibility and scheme information through official government websites.
