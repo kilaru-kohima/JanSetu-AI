@@ -77,7 +77,7 @@ public class GeminiService {
 
             Map<?, ?> response = restClient.post()
                     .uri("https://generativelanguage.googleapis.com/v1beta/models/"
-                            + model + ":generateContent")
+                            + model.trim() + ":generateContent")
                     .header("x-goog-api-key", apiKey.trim())
                     .header("Content-Type", "application/json")
                     .body(request)
@@ -116,19 +116,20 @@ public class GeminiService {
 
             return answer.toString();
 
-        } } catch (RestClientResponseException e) {
+        } catch (RestClientResponseException e) {
 
-    System.err.println("Gemini HTTP status: " + e.getStatusCode());
+            System.err.println("Gemini HTTP status: " + e.getStatusCode());
 
-    System.err.println("Gemini error body: " +
-        e.getResponseBodyAsString().replace(apiKey, "[REDACTED]"));
+            System.err.println("Gemini error body: " +
+                    e.getResponseBodyAsString()
+                     .replace(apiKey.trim(), "[REDACTED]"));
 
-    throw e;
+            throw e;
 
-}
         } catch (Exception e) {
 
-            System.err.println("Gemini error: " + e.getClass().getSimpleName());
+            System.err.println("Gemini error: " +
+                    e.getClass().getSimpleName());
 
             throw e;
         }
